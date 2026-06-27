@@ -1,0 +1,35 @@
+{
+  "name": "my-book-library",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A lightweight personal home library app built with Next.js, PocketBase, and OpenLibrary.",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=20.18.0"
+  },
+  "scripts": {
+    "dev": "cross-env NODE_OPTIONS=--inspect next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.81.5",
+    "next": "^15.3.4",
+    "pocketbase": "^0.26.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zustand": "^5.0.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
+    "@types/node": "^24.0.4",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "autoprefixer": "^10.4.21",
+    "cross-env": "^10.1.0",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.8.3"
+  }
+}
