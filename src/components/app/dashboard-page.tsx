@@ -62,7 +62,7 @@ export function DashboardPage() {
 
       {storageMode === "local" ? (
         <Notice className='mb-5' title='Local fallback active'>
-          PocketBase is not configured yet, so this browser is using local
+          Supabase is not configured yet, so this browser is using local
           sample data.
         </Notice>
       ) : null}

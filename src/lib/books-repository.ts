@@ -1,7 +1,7 @@
 "use client";
 
 import type { Book, BookFormValues } from "@/features/books/types";
-import { isPocketBaseConfigured, localFallbackEnabled } from "@/lib/env";
+import { isSupabaseConfigured, localFallbackEnabled } from "@/lib/env";
 import {
   createLocalBook,
   deleteLocalBook,
@@ -10,30 +10,30 @@ import {
   updateLocalBook
 } from "@/lib/local/books";
 import {
-  createPocketBaseBook,
-  deletePocketBaseBook,
-  getPocketBaseBook,
-  listPocketBaseBooks,
-  updatePocketBaseBook
-} from "@/lib/pocketbase/books";
+  createSupabaseBook,
+  deleteSupabaseBook,
+  getSupabaseBook,
+  listSupabaseBooks,
+  updateSupabaseBook
+} from "@/lib/supabase/books";
 
-export function getStorageMode(): "pocketbase" | "local" {
-  if (isPocketBaseConfigured()) return "pocketbase";
+export function getStorageMode(): "supabase" | "local" {
+  if (isSupabaseConfigured()) return "supabase";
   if (localFallbackEnabled) return "local";
-  return "pocketbase";
+  return "supabase";
 }
 
 export async function listBooks(): Promise<Book[]> {
-  return getStorageMode() === "pocketbase" ? listPocketBaseBooks() : listLocalBooks();
+  return getStorageMode() === "supabase" ? listSupabaseBooks() : listLocalBooks();
 }
 
 export async function getBook(id: string): Promise<Book> {
-  return getStorageMode() === "pocketbase" ? getPocketBaseBook(id) : getLocalBook(id);
+  return getStorageMode() === "supabase" ? getSupabaseBook(id) : getLocalBook(id);
 }
 
 export async function createBook(values: BookFormValues): Promise<Book> {
-  return getStorageMode() === "pocketbase"
-    ? createPocketBaseBook(values)
+  return getStorageMode() === "supabase"
+    ? createSupabaseBook(values)
     : createLocalBook(values);
 }
 
@@ -41,11 +41,11 @@ export async function updateBook(
   id: string,
   values: Partial<BookFormValues>
 ): Promise<Book> {
-  return getStorageMode() === "pocketbase"
-    ? updatePocketBaseBook(id, values)
+  return getStorageMode() === "supabase"
+    ? updateSupabaseBook(id, values)
     : updateLocalBook(id, values);
 }
 
 export async function deleteBook(id: string): Promise<void> {
-  return getStorageMode() === "pocketbase" ? deletePocketBaseBook(id) : deleteLocalBook(id);
+  return getStorageMode() === "supabase" ? deleteSupabaseBook(id) : deleteLocalBook(id);
 }

@@ -6,3 +6,6 @@ coverage
 .env*.local
 *.log
 pnpm-debug.log*
+supabase/.branches
+supabase/.temp
+supabase/.*
