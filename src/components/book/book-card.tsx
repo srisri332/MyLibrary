@@ -11,9 +11,9 @@ type BookCardProps = {
 
 export function BookCard({ book, compact = false }: BookCardProps) {
   return (
-    <article className="group border border-line bg-white p-3 transition-colors hover:border-accent">
-      <div className={compact ? "flex gap-3" : "grid grid-cols-[92px_1fr] gap-4 sm:grid-cols-[116px_1fr]"}>
-        <Link href={`/books/${book.id}`}>
+    <article className="group min-w-0 overflow-hidden border border-line bg-white p-3 transition-colors hover:border-accent">
+      <div className={compact ? "flex min-w-0 gap-3" : "grid min-w-0 grid-cols-[92px_1fr] gap-4 sm:grid-cols-[116px_1fr]"}>
+        <Link className="shrink-0" href={`/books/${book.id}`}>
           <BookCover
             className={compact ? "w-16" : "w-full"}
             src={book.coverUrl}
@@ -33,11 +33,11 @@ export function BookCard({ book, compact = false }: BookCardProps) {
 
           {!compact ? (
             <dl className="mt-4 grid grid-cols-2 gap-2 text-xs text-muted">
-              <div>
+              <div className="min-w-0">
                 <dt className="pixel-regular text-[10px] text-ink">Year</dt>
                 <dd>{book.publishedYear ?? "Unknown"}</dd>
               </div>
-              <div>
+              <div className="min-w-0">
                 <dt className="pixel-regular text-[10px] text-ink">Genre</dt>
                 <dd className="truncate">{book.genre ?? "Unsorted"}</dd>
               </div>

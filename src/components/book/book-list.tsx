@@ -14,12 +14,12 @@ export function BookList({ books, view = "grid" }: BookListProps) {
     return (
       <EmptyState
         action={
-          <LinkButton href="/search" icon={<PlusIcon />} variant="primary">
+          <LinkButton href='/search' icon={<PlusIcon />} variant='primary'>
             Add Book
           </LinkButton>
         }
-        description="Try another search, reset filters, or add a new book from OpenLibrary."
-        title="NO BOOKS FOUND_"
+        description='Try another search, reset filters, or add a new book from OpenLibrary.'
+        title='NO BOOKS FOUND_'
       />
     );
   }
@@ -28,10 +28,9 @@ export function BookList({ books, view = "grid" }: BookListProps) {
     <div
       className={
         view === "grid"
-          ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
-          : "grid gap-3"
-      }
-    >
+          ? "grid min-w-0 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+          : "grid min-w-0 gap-3"
+      }>
       {books.map((book) => (
         <BookCard book={book} compact={view === "list"} key={book.id} />
       ))}
