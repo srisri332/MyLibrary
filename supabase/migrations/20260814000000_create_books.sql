@@ -72,11 +72,8 @@ UPDATE
 GRANT USAGE,
 SELECT
 ,
-INSERT
-,
 UPDATE
-,
-  DELETE ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+  ON ALL SEQUENCES IN SCHEMA public TO authenticated;
 
 -- Cover image storage (replaces PocketBase `file` field)
 INSERT INTO

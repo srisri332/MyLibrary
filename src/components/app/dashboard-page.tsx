@@ -3,13 +3,15 @@
 import { BookCard } from "@/components/book/book-card";
 import { BookListSkeleton } from "@/components/book/book-list-skeleton";
 import { PageHeading } from "@/components/app/page-heading";
+import { Button } from "@/components/ui/button";
 import { LinkButton } from "@/components/ui/link-button";
 import { Notice } from "@/components/ui/notice";
 import { StatusBlock } from "@/components/ui/status-block";
-import { PlusIcon, SearchIcon } from "@/components/ui/icons";
+import { DownloadIcon, PlusIcon, SearchIcon } from "@/components/ui/icons";
 import { useBooks } from "@/features/books/queries";
 import { getLibraryStats, getRecentlyAdded } from "@/features/books/stats";
 import { getStorageMode } from "@/lib/books-repository";
+import { downloadGoodreadsCsv } from "@/lib/goodreads";
 
 export function DashboardPage() {
   const books = useBooks();
@@ -47,6 +49,12 @@ export function DashboardPage() {
               variant='secondary'>
               Search
             </LinkButton>
+            <Button
+              icon={<DownloadIcon />}
+              onClick={() => downloadGoodreadsCsv(data)}
+              variant='secondary'>
+              Export CSV
+            </Button>
             <LinkButton
               href='/add/manual'
               icon={<PlusIcon />}
@@ -62,8 +70,8 @@ export function DashboardPage() {
 
       {storageMode === "local" ? (
         <Notice className='mb-5' title='Local fallback active'>
-          Supabase is not configured yet, so this browser is using local
-          sample data.
+          Supabase is not configured yet, so this browser is using local sample
+          data.
         </Notice>
       ) : null}
 

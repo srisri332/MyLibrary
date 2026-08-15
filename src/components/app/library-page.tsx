@@ -10,9 +10,15 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { Input } from "@/components/ui/input";
 import { LinkButton } from "@/components/ui/link-button";
 import { Notice } from "@/components/ui/notice";
-import { FilterIcon, PlusIcon, SearchIcon } from "@/components/ui/icons";
+import {
+  DownloadIcon,
+  FilterIcon,
+  PlusIcon,
+  SearchIcon,
+} from "@/components/ui/icons";
 import { filterBooks } from "@/features/books/filter";
 import { useBooks } from "@/features/books/queries";
+import { downloadGoodreadsCsv } from "@/lib/goodreads";
 import { useLibraryViewStore } from "@/stores/library-view-store";
 
 export function LibraryPage() {
@@ -45,9 +51,17 @@ export function LibraryPage() {
     <>
       <PageHeading
         action={
-          <LinkButton href='/search' icon={<PlusIcon />} variant='primary'>
-            Add Book
-          </LinkButton>
+          <>
+            <Button
+              icon={<DownloadIcon />}
+              onClick={() => downloadGoodreadsCsv(allBooks)}
+              variant='secondary'>
+              Export CSV
+            </Button>
+            <LinkButton href='/search' icon={<PlusIcon />} variant='primary'>
+              Add Book
+            </LinkButton>
+          </>
         }
         description='Search instantly, filter by ownership or metadata, and sort the whole collection.'
         eyebrow='All books'

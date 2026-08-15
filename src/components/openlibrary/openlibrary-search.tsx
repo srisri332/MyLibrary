@@ -79,12 +79,6 @@ export function OpenLibrarySearch() {
               value={query}
             />
           </div>
-          <LinkButton
-            className='hidden sm:inline-flex'
-            href='/add/manual'
-            icon={<PlusIcon />}>
-            Manual
-          </LinkButton>
         </div>
         {debouncedHint ? (
           <p className='mt-2 text-xs text-muted'>
