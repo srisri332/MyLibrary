@@ -19,7 +19,7 @@ export function useAuth() {
     });
 
     const {
-      data: { subscription }
+      data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, session) => {
       setUser(session?.user ?? null);
     });
@@ -29,9 +29,29 @@ export function useAuth() {
     };
   }, [configured]);
 
-  async function login(email: string, password: string) {
+  function normalizeLoginIdentifier(identifier: string) {
+    const trimmed = identifier.trim();
+
+    if (!trimmed) {
+      throw new Error("Enter your email address to sign in.");
+    }
+
+    if (!trimmed.includes("@")) {
+      throw new Error(
+        "Supabase auth uses email addresses for sign-in. Please enter the account email, not a username.",
+      );
+    }
+
+    return trimmed;
+  }
+
+  async function login(identifier: string, password: string) {
     const supabase = getSupabase();
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    const email = normalizeLoginIdentifier(identifier);
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
     if (error) throw error;
   }
 
@@ -46,6 +66,6 @@ export function useAuth() {
     isAuthenticated: Boolean(user),
     userEmail: user?.email,
     login,
-    logout
+    logout,
   };
 }

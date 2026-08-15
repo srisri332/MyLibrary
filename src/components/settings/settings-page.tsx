@@ -16,7 +16,7 @@ import { supabaseUrl } from "@/lib/env";
 export function SettingsPage() {
   const auth = useAuth();
   const books = useBooks();
-  const [email, setEmail] = useState("");
+  const [loginIdentifier, setLoginIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -28,7 +28,7 @@ export function SettingsPage() {
     setMessage(null);
 
     try {
-      await auth.login(email, password);
+      await auth.login(loginIdentifier, password);
       setPassword("");
       setMessage("Signed in.");
     } catch (caught) {
@@ -105,12 +105,13 @@ export function SettingsPage() {
             </div>
           ) : (
             <form className='mt-4 grid gap-4' onSubmit={handleLogin}>
-              <Field label='Email'>
+              <Field label='Email or username'>
                 <Input
-                  autoComplete='email'
-                  onChange={(event) => setEmail(event.target.value)}
-                  type='email'
-                  value={email}
+                  autoComplete='username'
+                  onChange={(event) => setLoginIdentifier(event.target.value)}
+                  placeholder='name@example.com'
+                  type='text'
+                  value={loginIdentifier}
                 />
               </Field>
               <Field label='Password'>
